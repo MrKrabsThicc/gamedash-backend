@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "GameDash",
+    "slug": "gamedash",
+    "scheme": "gamedash",
+    "plugins": ["expo-asset"]
+  }
+}
