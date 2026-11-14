@@ -238,6 +238,15 @@ async function xboxDashboard(account) {
   return { provider: 'Xbox', profile, games: titles, achievements, achievementTotal: achievements?.total ?? null, note: [...notes, 'Xbox playtime is not exposed consistently by the available account endpoints, so GameDash does not invent playtime figures.'].join(' ') };
 }
 
+// Temporary testing route that takes the Steam ID directly
+app.get('/test-steam/:steamid', async (req, res) => {
+  try {
+    const data = await steamDashboard(req.params.steamid);
+    res.json(data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
 app.get('/dashboard', requireAuth, async (req, res) => {
   try {
     const data = req.account.provider === 'Steam'
