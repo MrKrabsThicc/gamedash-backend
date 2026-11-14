@@ -157,8 +157,8 @@ export default function App() {
     setConnectionError('No account connected. Sign in with Steam or Xbox in Settings.');
   };
 
-  useEffect(() => { if (Object.values(authTokens).some(Boolean) && settings.apiBaseUrl.trim()) loadDashboard(); }, [loadDashboard, authTokens, settings.apiBaseUrl]);
-
+  useEffect(() => { if (settings.apiBaseUrl.trim()) loadDashboard(); }, [loadDashboard, settings.apiBaseUrl]);
+  
   const totalMinutes = games.reduce((sum, game) => sum + (Number(game.playtime_forever) || 0), 0);
   const trackedPlaytimeCount = games.filter(game => game.playtime_forever != null).length;
   const totalHours = trackedPlaytimeCount ? Math.floor(totalMinutes / 60) : null;
