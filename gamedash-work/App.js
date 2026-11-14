@@ -78,22 +78,17 @@ export default function App() {
       setConnectionError('Add your secure GameDash backend URL in Settings before connecting accounts.');
       return;
     }
-    const linked = Object.entries(authTokens).filter(([, token]) => Boolean(token));
-    if (!linked.length) {
-      setConnectionError('Connect Steam or Xbox in Settings to load your own gaming data.');
-      return;
-    }
-    setLoading(true); setConnectionError('');
+         setLoading(true); setConnectionError('');
     try {
       const base = settings.apiBaseUrl.trim().replace(/\/$/, '');
-      const results = await Promise.all(linked.map(async ([provider, token]) => {
-        try {
-          const response = await fetch(`${base}/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
-          const body = await response.json().catch(() => ({}));
-          if (!response.ok) throw new Error(body.note || body.error || `server returned ${response.status}`);
-          return { provider, payload: body };
-        } catch (error) { return { provider, error: error.message }; }
-      }));
+      
+      // TEMPORARY TEST ROUTE: Hardcoding the Steam ID
+      const steamIdToUse = '76561199205194915'; 
+      const response = await fetch(`${base}/test-steam/${steamIdToUse}`);
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || `server returned ${response.status}`);
+      
+      const results = [{ provider: 'Steam', payload: body }];
       const payloads = results.filter(r => r.payload).map(r => r.payload);
       const allGames = payloads.flatMap(p => p.games || []);
       const achievementRows = payloads.map(p => p.achievements).filter(a => a && Number.isFinite(Number(a.unlocked)) && Number.isFinite(Number(a.total)));
