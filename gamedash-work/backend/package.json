@@ -1,10 +1,16 @@
 {
-  "name": "gamedash-backend",
+  "name": "gamedash-steam-proxy",
   "version": "1.0.0",
   "private": true,
-  "description": "Secure Steam and Xbox authentication/data proxy for GameDash",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "cors": "^2.8.5", "express": "^4.21.2" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^8.1.0"
+  }
 }
